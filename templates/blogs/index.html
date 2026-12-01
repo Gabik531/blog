@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="h2 mb-4">Публикации</h1>
+  {% for post in posts %}
+    <article class="card mb-3">
+      <div class="card-body">
+        <h2 class="h4">{{ post.title }}</h2>
+        <p class="text-muted">
+          {{ post.owner.username }} ·
+          <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"d.m.Y H:i" }}</time>
+        </p>
+        <p>{{ post.text|linebreaksbr }}</p>
+        {% if post.owner == user %}
+          <a class="btn btn-outline-primary" href="{% url 'blogs:edit' post.pk %}">Редактировать</a>
+        {% endif %}
+      </div>
+    </article>
+  {% empty %}
+    <p>Публикаций пока нет.</p>
+  {% endfor %}
+{% endblock %}
